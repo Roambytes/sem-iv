@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semester Sprint • Study Hub</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#68738a;--line:#e5e9f1;--blue:#4568e8;--teal:#1b9b83;--gold:#e4a33a;--pink:#d66d91;--shadow:0 12px 34px #24304a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:22px}.hero{background:linear-gradient(120deg,#172a52,#3458bd 62%,#5687dc);color:white;border-radius:26px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;font-size:180px;right:25px;top:-35px;color:#ffffff18}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:#d6e0ff}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0}.hero p{max-width:650px;color:#e2e9ff}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#ffffff18;border:1px solid #ffffff30;padding:10px 14px;border-radius:14px;min-width:125px}.stat b{display:block;font-size:21px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button,.filters button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:650}.nav button.active,.filters button.active{background:var(--ink);color:white;border-color:var(--ink)}section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}h2{font-size:25px;margin:5px 0 14px}h3{margin:0 0 8px;font-size:17px}.muted{color:var(--muted)}.progress{height:10px;background:#edf0f6;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));width:0}.big{font-size:32px;font-weight:850;letter-spacing:-.04em}.pill{display:inline-block;border-radius:999px;padding:3px 9px;background:#edf1ff;color:#3553c7;font-size:11px;font-weight:800;margin:2px}.pill.hard{background:#fff0e5;color:#a85c16}.pill.lab{background:#e6f7f2;color:#167761}.list{display:grid;gap:9px}.task{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:9px 0}.task:last-child{border:0}.task input{margin-top:5px;accent-color:var(--teal);width:17px;height:17px}.task.done .tasktext{text-decoration:line-through;color:#8a93a5}.day{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.date{font-weight:800;color:var(--blue)}.hours{font-size:12px;color:var(--muted);white-space:nowrap}.resource{padding:14px;border:1px solid var(--line);border-radius:14px;margin:9px 0}.resource p{margin:5px 0;color:var(--muted);font-size:13px}.resource .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:700}.subject{border-left:4px solid var(--blue)}.subject:nth-child(2){border-color:var(--teal)}.subject:nth-child(3){border-color:var(--gold)}.subject:nth-child(4){border-color:var(--pink)}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 16px}.small{font-size:12px}.notice{background:#fff8e9;border:1px solid #f2dfb7;padding:13px 15px;border-radius:13px;color:#72501b}.footer{padding:30px 4px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.wrap{padding:13px}.span8,.span4,.span6{grid-column:span 12}.day{grid-template-columns:74px 1fr}.hours{grid-column:2}.hero{padding:23px}.hero:after{right:-10px;opacity:.5}}
+
+/* Night-study theme: low-glare charcoal, softened contrast, no pure black/white */
+:root{
+  color-scheme:dark;
+  --bg:#171b22;
+  --paper:#222832;
+  --ink:#e5e2da;
+  --muted:#b2b8c2;
+  --line:#3b4451;
+  --blue:#a9bce8;
+  --teal:#8fc8b5;
+  --gold:#e4bd7a;
+  --pink:#d99ab0;
+  --shadow:0 10px 28px #080b101f;
+}
+body{background:var(--bg);color:var(--ink)}
+a{color:#b9c9f2}
+.hero{
+  background:linear-gradient(120deg,#252e3c,#303b4c 62%,#3a4658);
+  color:#eeeae1;
+  box-shadow:0 12px 32px #080b1033;
+}
+.eyebrow{color:#c3cce0}
+.hero p{color:#d1d5dd}
+.stat{background:#ffffff0b;border-color:#ffffff20}
+.nav button,.filters button{
+  background:#252c37;color:var(--ink);border-color:var(--line)
+}
+.nav button.active,.filters button.active{
+  background:#46536a;color:#f4f1e9;border-color:#64738c
+}
+.card{background:var(--paper);border-color:var(--line);box-shadow:var(--shadow)}
+.muted,.hours,.resource p{color:var(--muted)}
+.progress{background:#353e4b}
+.progress i{background:linear-gradient(90deg,#9aaddb,#83bba8)}
+.pill{background:#30394a;color:#c5d2f0}
+.pill.hard{background:#45382d;color:#edc18c}
+.pill.lab{background:#293f3b;color:#a4d8c7}
+.task.done .tasktext{color:#a3aab5}
+.resource{background:#252c36;border-color:var(--line)}
+.notice{background:#39342b;border-color:#67583e;color:#e5d2aa}
+.footer{color:var(--muted)}
+.subject{border-left-color:#a9bce8}
+.subject:nth-child(2){border-color:#8fc8b5}
+.subject:nth-child(3){border-color:#e4bd7a}
+.subject:nth-child(4){border-color:#d99ab0}
+input,button{color-scheme:dark}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:2px solid #b9c9f2;outline-offset:3px
+}
+@media(prefers-reduced-motion:no-preference){
+  *{scroll-behavior:smooth}
+}
+
+
+/* Clear section selector: larger tap targets and plain-language descriptions */
+.nav{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:20px 0;
+}
+.nav button{
+  display:flex;align-items:center;gap:11px;
+  min-height:68px;padding:11px 14px;border-radius:15px;
+  text-align:left;white-space:normal;
+  border:1px solid var(--line);
+  background:#252c37;color:var(--ink);
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.nav button:hover{border-color:#7788a5;transform:translateY(-1px)}
+.nav button.active{
+  background:#39465b;border:1px solid #8294b4;
+  box-shadow:inset 3px 0 #a9bce8,0 5px 16px #080b1020;
+}
+.nav button span:last-child{display:flex;flex-direction:column;gap:2px}
+.nav button b{font-size:14px;line-height:1.25}
+.nav button small{font-size:11px;line-height:1.3;color:#b9c1cd;font-weight:450}
+.nav-icon{
+  display:grid;place-items:center;flex:0 0 34px;height:34px;
+  border-radius:11px;background:#ffffff0c;color:#c3d0eb;
+  font-size:19px;font-weight:700;
+}
+.nav button.active .nav-icon{background:#a9bce822;color:#e0e8fa}
+@media(max-width:760px){
+  .nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .nav button{min-height:66px;padding:10px;border-radius:13px;gap:8px}
+  .nav button b{font-size:13px}
+  .nav button small{font-size:10px}
+  .nav-icon{flex-basis:30px;height:30px;font-size:17px}
+}
+@media(max-width:360px){.nav{grid-template-columns:1fr}}
+
+
+/* Per-subject progress, visible before expanding through the topic checklist */
+.subject-progress{margin:10px 0 14px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:#ffffff05}
+.subject-progress-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.subject-progress-head b{font-size:17px;color:#c7d5f4}
+.subject-progress-head .subject-count{margin-left:auto}
+.subject-progress .progress{height:8px}
+
+
+/* Home dashboard: replace static included-subject list with live subject-by-subject progress */
+.home-subject-rows{display:flex;flex-direction:column;gap:13px;margin-top:12px}
+.home-subject-row{display:flex;flex-direction:column;gap:5px}
+.home-subject-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:12px;line-height:1.35}
+.home-subject-top b{font-weight:650;max-width:78%}
+.home-subject-top span{font-weight:750;color:#c7d5f4;font-variant-numeric:tabular-nums}
+.home-subject-row .progress{height:6px}
+.home-subject-row small{font-size:10px;color:var(--muted)}
+.home-subject-link{margin-top:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#30394a;color:#dce5f7;font-weight:650;cursor:pointer}
+.home-subject-link:hover{background:#3b4960}
+
+
+/* Minimal, calm quote cards */
+.quote-card{display:flex;flex-direction:column;justify-content:center;min-height:142px}
+.quote-card h3{margin-bottom:12px}
+.study-quote{font-size:clamp(18px,2vw,23px);line-height:1.4;font-weight:650;letter-spacing:.01em;color:#e4e2dc;margin:0 0 8px}
+.quote-caption{font-size:12px;color:var(--muted)}
+.footer{padding:18px 8px 8px;text-align:center;font-size:11px;letter-spacing:.02em}
+\n
+/* Day-based completion and study-time tracking */
+.time-summary{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.time-summary-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.time-summary-head span{font-weight:700;color:#c7d5f4;font-variant-numeric:tabular-nums}
+.time-summary .progress{height:8px}
+.day-time{min-width:150px;max-width:190px;display:flex;flex-direction:column;gap:6px}
+.day-time b{font-size:12px;color:#c7d5f4}
+.hours-input{width:76px;margin-left:5px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:#1d242e;color:var(--ink)}
+.day-time .progress{height:6px}
+@media(max-width:650px){.day-time{max-width:none;min-width:100%;margin-top:8px}.hours-input{width:85px}}
+\n</style></head>
+<body><div class="wrap">
+<header class="hero">
+<div class="eyebrow">Your semester • your pace • your progress</div>
+<h1>Study Sprint <span style="color:#b8d0ff">2027</span> ✦</h1>
+<p>A calm, organised home for your Semester IV syllabus. Study the hard bits properly, pair theory with labs, and reach the finish line by <b>20 February 2027</b>.</p>
+<div class="stats"><div class="stat"><b>20 Feb</b><span>Finish target</span></div><div class="stat"><b>4–6 hrs</b><span>Flexible daily effort</span></div><div class="stat"><b>9</b><span>DS & AI lab experiments</span></div><div class="stat"><b>59 days</b><span>Study window from Dec 24</span></div></div>
+</header>
+<nav class="nav" aria-label="Study hub sections">
+<button class="active" data-tab="home"><span class="nav-icon">⌂</span><span><b>Home</b><small>Your progress & today</small></span></button>
+<button data-tab="plan"><span class="nav-icon">▦</span><span><b>Daily plan</b><small>What to study each day</small></span></button>
+<button data-tab="subjects"><span class="nav-icon">☷</span><span><b>Subjects</b><small>Tick off syllabus topics</small></span></button>
+<button data-tab="labs"><span class="nav-icon">⚙</span><span><b>Lab work</b><small>Experiments & practicals</small></span></button>
+<button data-tab="videos"><span class="nav-icon">▶</span><span><b>Videos</b><small>Lessons & resources</small></span></button>
+<button data-tab="method"><span class="nav-icon">✦</span><span><b>Study guide</b><small>How to use this plan</small></span></button>
+</nav>
+<section id="home" class="active">
+<div class="grid">
+<div class="card span8"><h2>Welcome back 👋</h2><p class="muted">Tick tasks as you finish them. Your progress is saved in this browser on this device.</p><div class="big" id="percent">0%</div><div class="progress"><i id="bar"></i></div><p class="small muted" id="count">0 of 59 study days completed</p>
+<div class="time-summary"><div class="time-summary-head"><b>Study time logged</b><span id="timeCount">0 / 0 hours</span></div><div class="progress"><i id="timeBar"></i></div><p class="small muted">Log your actual hours on each day in the Daily Plan.</p></div><div class="notice"><b>Keep it realistic:</b> the schedule is an intensive first-pass plan. If a topic takes longer, move it into the buffer rather than pretending you've mastered it.</div></div>
+<div class="card span4" id="homeSubjectProgress"><h3>Subject progress</h3><p class="small muted">Your progress in each subject updates as you tick off syllabus topics.</p><div id="homeSubjectRows" class="home-subject-rows"></div><button class="home-subject-link" type="button" data-jump="subjects">Open subject checklist →</button></div>
+<div class="card span6 quote-card"><h3>A gentle reminder</h3><p class="study-quote">“Work hard in silence; let your success make the noise.”</p><span class="quote-caption">Let your results speak.</span></div>
+<div class="card span6 quote-card"><h3>Study mantra</h3><p class="study-quote">“Ek din mein nahi hoga, par uska bhi ek din aayega.”</p><span class="quote-caption">Keep going. Your day will come.</span></div>
+</div></section>
+<section id="plan"><h2>Day-by-day plan</h2><p class="muted">Use the day title as your target. Each day has a suggested workload; increase time for difficult numerical or coding topics.</p><div class="filters" id="weekFilters"></div><div class="card" id="days"></div></section>
+<section id="subjects"><h2>Subject-wise syllabus tracker</h2><p class="muted">Checklist is organised from the uploaded Semester IV syllabus. Tick each topic only when you can explain it or solve a representative question.</p><div id="subjectList" class="grid"></div></section>
+<section id="labs"><h2>Practical companion</h2><p class="muted">Pair lab preparation with the theory topic. Fluid lab rule from your PDF: experiment 9 is compulsory, plus any 7 from experiments 1–8.</p><div id="labList" class="grid"></div></section>
+<section id="videos"><h2>Video library 🎬</h2><p class="muted">These are the primary channels/courses. NPTEL is thorough but long: select only the matching lectures, not every video. Short explainers are for intuition; your college syllabus remains the checklist.</p>
+<div class="resource"><h3>Fluid Mechanics & Machinery</h3><span class="pill">Primary: NPTEL</span><p>Prof. S. K. Som, IIT Kharagpur — fluid properties, statics, kinematics, Bernoulli, pipe flow and boundary layers. For turbines and pumps, supplement with hydraulic-machinery-specific lessons.</p><div class="links"><a href="https://nptel.ac.in/courses/112105171" target="_blank">NPTEL course · 49 lessons</a><a href="https://nptel.ac.in/courses/105101082?tab=lessons" target="_blank">NPTEL Fluid Mechanics · 42 lessons</a><a href="https://www.youtube.com/watch?v=OWiZ2WEfPkM" target="_blank">Learn Engineering explainer</a></div></div>
+<div class="resource"><h3>Manufacturing Processes I</h3><span class="pill">Primary: NPTEL IIT Roorkee</span><p>Manufacturing Processes I covers machining, metal forming, casting and welding. Match its modules to your units; use targeted searches for tool life, grinding and finishing where needed.</p><div class="links"><a href="https://nptel.ac.in/courses/112107145" target="_blank">NPTEL course · 40 lessons</a><a href="https://www.youtube.com/watch?v=z-mM8LwQcno" target="_blank">IIT Kanpur-NPTEL intro: casting & joining</a><a href="https://www.youtube.com/watch?v=K5oz_h2ERmk" target="_blank">NPTEL casting process lecture</a></div></div>
+<div class="resource"><h3>Mechanisms and Machines</h3><span class="pill">Primary: NPTEL</span><p>Prof. Ashok K. Mallik / NPTEL Kinematics of Machines for links, mobility, Grashof, velocity, acceleration and gear mechanisms. NPTEL Theory of Mechanisms is useful for synthesis and linkage analysis.</p><div class="links"><a href="https://nptel.ac.in/courses/112104121" target="_blank">Kinematics of Machines · 39 lessons</a><a href="https://nptel.ac.in/courses/112106270" target="_blank">Theory of Mechanisms · 37 lessons</a><a href="https://www.pvgcoet.ac.in/pedagogical-initiatives/" target="_blank">Short topic videos: gears & cam jump</a></div></div>
+<div class="resource"><h3>AIML + Data Science Lab</h3><span class="pill">Primary: StatQuest</span><p>StatQuest with Josh Starmer for intuitive statistics, ML algorithms, PCA, evaluation and neural networks. Add CampusX or Krish Naik when you need Python/scikit-learn implementation walkthroughs. Use NPTEL for engineering context.</p><div class="links"><a href="https://www.youtube.com/@statquest" target="_blank">StatQuest channel</a><a href="https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF" target="_blank">StatQuest ML playlist</a><a href="https://www.youtube.com/@CampusX-official" target="_blank">CampusX channel</a><a href="https://www.youtube.com/@krishnaik06" target="_blank">Krish Naik channel</a><a href="https://neetcode.io/courses/dsa-for-beginners/0" target="_blank">NeetCode beginner DSA (Python practice)</a></div></div>
+<div class="resource"><h3>Principles of Economics</h3><span class="pill">Primary: NPTEL-NOC IIT Madras</span><p>Use Foundations of Accounting & Finance for financial statements, cost accounting, break-even and decision-making. For national income, fiscal policy and trade, use introductory economics lessons and your class notes.</p><div class="links"><a href="https://www.youtube.com/watch?v=Om0Ohf4sz78" target="_blank">NPTEL: Foundations of Accounting & Finance — intro</a><a href="https://onlinecourses.nptel.ac.in/" target="_blank">NPTEL course catalogue</a></div></div>
+<div class="resource"><h3>CTPS — Critical Thinking & Problem Solving</h3><span class="pill">Provisional resource set</span><p>Your uploaded PDF lists CTPS as the selected OEC but does not include its detailed unit-wise syllabus. Use these as supplementary reasoning practice only; share the CTPS unit outline later to map exact videos.</p><div class="links"><a href="https://www.youtube.com/results?search_query=critical+thinking+problem+solving+university+course" target="_blank">University-level critical thinking lectures</a><a href="https://www.youtube.com/results?search_query=logical+reasoning+problem+solving+engineering" target="_blank">Logical reasoning practice</a></div></div>
+<div class="resource"><h3>Environmental Studies</h3><span class="pill">Compact coverage</span><p>Follow the four syllabus units: ecology/pollution, water resources, sustainability and sustainable habitat/energy. Use short concept videos and prepare definitions, examples and diagrams.</p><div class="links"><a href="https://www.youtube.com/results?search_query=NPTEL+environmental+studies+ecology+pollution+sustainability" target="_blank">NPTEL Environmental Studies search</a><a href="https://www.youtube.com/results?search_query=Climate+Change+a+Short+Film+4K" target="_blank">Climate change short film</a></div></div>
+<div class="notice">Video note: course pages and channel links are verified starting points, not a claim that every lecture maps perfectly to your college unit numbering. Check the lecture title against the topic before watching.</div>
+</section>
+<section id="method"><h2>Your study system</h2><div class="grid"><div class="card span6"><h3>Normal day · around 4.5 hours</h3><p>60 min lecture + concepts<br>45 min worked examples and notes<br>90 min problems / coding<br>30 min lab / assignment / viva<br>45 min active recall and revision</p></div><div class="card span6"><h3>Hard topic day · 5–6 hours</h3><p>Reduce passive video time. Spend extra time on derivations, numericals, coding and correcting mistakes. Take short breaks between blocks.</p></div><div class="card span6"><h3>Numerical subjects</h3><p>Write known values, draw the diagram, select the equation, substitute units, solve and sanity-check the result. Keep a formula + mistake notebook.</p></div><div class="card span6"><h3>AIML / DS practicals</h3><p>Understand dataset → clean/preprocess → split → train → evaluate → explain results. Practise writing code without copying the video line by line.</p></div><div class="card span12"><h3>Weekly test checklist</h3><p>Every seventh day: 30–45 minutes closed-book recall, 60–90 minutes questions, then review every mistake. Revisit weak topics within the next two study days.</p></div></div></section>
+<div class="footer">“One day at a time.” · Your progress stays saved in this browser.</div>
+</div>
+<script>
+const plan=[
+["24 Dec","Fluid properties: density, specific gravity, viscosity, surface tension","Redwood viscometer lab 1","4.5 h"],
+["25 Dec","Pressure, Pascal's law, hydrostatics and pressure gauges","Pressure numericals","4 h"],
+["26 Dec","Hydrostatic force, centre of pressure, buoyancy, metacentre","Diagrams + numericals","5 h"],
+["27 Dec","M&M: links, pairs, chains, constrained motion and inversions","Build a simple mechanism","4.5 h"],
+["28 Dec","Manufacturing: cutting mechanics, chip formation, tool geometry","Diagrams and short notes","5 h"],
+["29 Dec","AIML: AI/ML introduction and mechanical applications","DS Lab: Python environment and data types","4.5 h"],
+["30 Dec","Economics: micro/macro, demand, supply, equilibrium","Weekly test 1","4 h"],
+["31 Dec","Fluid flow description: streamline, pathline, streakline","Flow visualisation","4.5 h"],
+["1 Jan","Continuity equation, velocity and acceleration fields","Numericals","5 h"],
+["2 Jan","Bernoulli, Euler equation, HGL and TEL","Bernoulli lab 2","5 h"],
+["3 Jan","Flow measurement: venturimeter and orifice meter","Lab 3","4.5 h"],
+["4 Jan","M&M: mobility, Grashof, inversions and four-bar chain","Mechanism analysis","5 h"],
+["5 Jan","Tool wear, tool life, Taylor equation, cutting power","Numericals","5 h"],
+["6 Jan","AIML feature extraction: mean, RMS, variance, skewness, kurtosis","DS Lab 1: acquisition/preprocessing","5 h"],
+["7 Jan","Laminar flow, entrance region, velocity and shear stress","Numericals","5 h"],
+["8 Jan","Hagen–Poiseuille flow and pipe flow","Pipe-loss lab 4","4.5 h"],
+["9 Jan","Darcy–Weisbach, major/minor losses and power loss","Pipe-loss calculations","5 h"],
+["10 Jan","Boundary layer, displacement and momentum thickness","Diagrams","4.5 h"],
+["11 Jan","M&M displacement analysis and slider-crank","Lab: displacement analysis","5 h"],
+["12 Jan","Casting patterns, allowances, moulding sand","Pattern/mould diagrams","4.5 h"],
+["13 Jan","Gating, risers, solidification, casting defects","Weekly test 2","4 h"],
+["14 Jan","Melting, pouring, directional solidification, cleaning and finishing","Casting defect identification","4.5 h"],
+["15 Jan","Permanent mould, die, investment and centrifugal casting","Comparison table","5 h"],
+["16 Jan","M&M velocity analysis, Kennedy theorem and ICR","Velocity practical","5 h"],
+["17 Jan","Acceleration analysis of mechanisms","Relative velocity/acceleration lab","5 h"],
+["18 Jan","AIML: decision trees, random forests, boosting","DS Lab 2: statistical features","5 h"],
+["19 Jan","Linear/polynomial regression and regularisation","DS Lab 6: classification foundation","5 h"],
+["20 Jan","Logistic regression, SVM, KNN and Naive Bayes","Weekly test 3","5 h"],
+["21 Jan","Metal forming: stress-strain, bulk deformation, hot/cold working","Forming diagrams","4.5 h"],
+["22 Jan","Rolling, forging, load and power estimation","Numericals","5 h"],
+["23 Jan","Sheet metal: punching, blanking, bending, shearing, presses","Process diagrams","4.5 h"],
+["24 Jan","M&M: gear terminology, law of gearing and interference","Gear-train practical","5 h"],
+["25 Jan","Compound/reverted gear trains and applications","Gear numericals","5 h"],
+["26 Jan","Steam turbines: impulse/reaction, velocity triangles, governing","Steam turbine lab 5","5 h"],
+["27 Jan","Hydraulic turbines, Pelton wheel, pumps, efficiencies, cavitation","Pelton lab 6; test 4","5 h"],
+["28 Jan","Joining: welding processes, symbols, joints and electrodes","Welding diagrams","4.5 h"],
+["29 Jan","Arc, MIG, TIG, resistance and gas welding","Compare processes","5 h"],
+["30 Jan","Solid-state, friction, laser and ultrasonic welding; defects","Inspection and defect notes","4.5 h"],
+["31 Jan","M&M: cams, followers, terminology and displacement diagrams","Cam practical","5 h"],
+["1 Feb","SHM, uniform acceleration/retardation and cam jump","Cam profile generation","5 h"],
+["2 Feb","AIML: confusion matrix, accuracy, precision, recall, F1, MAE/MSE/RMSE","DS Lab 7: regression/evaluation","5 h"],
+["3 Feb","Economics: cost accounting, cost types, job/process costing","Weekly test 5","4 h"],
+["4 Feb","Grinding wheels, abrasives, grit, grade and structure","Grinding diagrams","4.5 h"],
+["5 Feb","Honing, lapping, polishing, buffing and superfinishing","Finishing comparison","4.5 h"],
+["6 Feb","Economics: balance sheet, income statement and cash flow","Financial statements","4.5 h"],
+["7 Feb","Ratios, depreciation, capital expenditure and budgets","Budget practice","5 h"],
+["8 Feb","AIML: over/underfitting, bias-variance, regularisation, validation","DS Lab 3: PCA","5 h"],
+["9 Feb","Reinforcement learning, MDP, rewards, policies and Q-learning","DS Lab 9: grid-world","5 h"],
+["10 Feb","Neural networks, CNN architecture and deep learning","DS Lab 8: CNN; test 6","5 h"],
+["11 Feb","RNN/LSTM, GANs, digital twins and Industry 5.0","AIML short notes","4.5 h"],
+["12 Feb","Feature selection, train/test splitting and model selection","DS Labs 4 and 5","5 h"],
+["13 Feb","Fluid lab: centrifugal and positive-displacement pumps","Labs 7 and 8","4.5 h"],
+["14 Feb","Compulsory water-treatment/pumping-station visit report","Fluid lab 9","4 h"],
+["15 Feb","National income, GDP/GNP, fiscal policy, globalisation and trade","Economics revision","5 h"],
+["16 Feb","CTPS: map exact unit topics from class outline; practise reasoning","CTPS question practice","4.5 h"],
+["17 Feb","ES: ecology/pollution, water, sustainability, energy","Weekly test 7","4.5 h"],
+["18 Feb","Fluid + Manufacturing + M&M revision","Formulae, diagrams and numerical test","5 h"],
+["19 Feb","AIML + DS Lab + Economics + CTPS + ES revision","Coding practical, viva and theory test","5 h"],
+["20 Feb","Full syllabus assessment and weak-topic correction","Final mock and pending-topic check","5 h"]
+];
+const subjects=[
+["Fluid Mechanics & Machinery",["Fluid properties: density, specific gravity, viscosity, surface tension, capillarity","Pressure measurement: simple/differential manometers, Bourdon gauge","Hydrostatic forces, centre of pressure, buoyancy, metacentre","Flow description: streamline, pathline, streakline; continuity equation","Velocity/acceleration fields, stream function and velocity potential","Navier–Stokes introduction, Euler equation, Bernoulli and modified Bernoulli","HGL, TEL, stagnation pressure, venturimeter","Laminar flow, entrance region, Hagen–Poiseuille flow","Darcy–Weisbach, major/minor losses, power loss, siphons","Boundary layer, thicknesses, momentum thickness, drag and lift","Steam turbines: types, velocity/mass-flow equations, impulse/reaction, governing","Hydraulic turbines: Pelton, Francis, Kaplan, efficiencies and draft tubes","Pumps: heads, efficiencies, priming, NPSH, series/parallel, cavitation"]],
+["Manufacturing Processes I",["Metal cutting basics, chip formation, orthogonal/oblique cutting","Shear angle, Merchant theory, cutting forces and power","Tool materials, tool signature, wear, tool life and Taylor equation","Casting patterns, allowances, moulding sand and core making","Gating, risers, solidification, cleaning, defects and remedies","Permanent mould, die, investment and centrifugal casting","Metal forming, stress–strain, bulk deformation and defects","Rolling, forging, load/torque/power estimation","Sheet metal operations, presses, dies, punching, blanking and bending","Welding types, symbols, joints and electrodes","MIG, TIG, resistance, spot/seam/projection, gas welding","Solid-state, friction, laser, ultrasonic and electron-beam welding","Grinding wheels, abrasives, honing, lapping, polishing and buffing"]],
+["Mechanisms and Machines",["Links, pairs, chains, constrained motion and kinematic inversions","Mechanism, machine, degree of freedom, Grashof law, four-bar chain","Slider-crank and other mechanism inversions","Displacement analysis of slider-crank","Velocity analysis, Kennedy's theorem, angular velocity ratio and ICR","Acceleration analysis of mechanisms","Mechanism synthesis, dimensional synthesis and tasks","Position synthesis, precision points, Chebyshev spacing and errors","Analytical synthesis: three-position four-bar mechanism","Law of gearing, spur gear contact ratio and interference","Compound/reverted gear trains and gear design","Cams/followers, classification, terminology and displacement diagrams","SHM, uniform acceleration/retardation, cam jump"]],
+["AIML + Data Science",["AI/ML introduction and mechanical engineering applications","Mechanical sensor/time-series data and dataset elements","Feature extraction: mean, RMS, variance, skewness, kurtosis","Time/frequency features, FFT concept, wavelets and DFT","Feature selection: correlation, multicollinearity, mutual information, Gini","Decision trees, random forests, XGBoost concepts","Linear/polynomial regression, ridge and lasso","K-means, DBSCAN and clustering","Bias-variance, noise, dataset size and algorithm selection","Data preprocessing, feature engineering, training and validation","Classification/regression metrics and confusion matrix","Overfitting/underfitting, cross-validation, scaling and regularisation","RL, MDP, exploration/exploitation, Q-learning, SARSA, DQN","Neural networks, CNN, RNN/LSTM, GANs, digital twins and Industry 5.0"]],
+["Principles of Economics",["Business economics, micro/macro, demand, supply and equilibrium","Elasticity, market forces, fixed/variable costs, break-even and profit","Financial statements: balance sheet, income statement, cash flow","Cost accounting: fixed/variable/direct/indirect, job/process costing","Cost estimation, pricing and financial decision-making","Ratios, depreciation, asset value, capital expenditure","Budget types: fixed, flexible, zero-based, capital and operational","National income: GDP/GNP, real/nominal income, fiscal policy, globalisation and trade"]],
+["CTPS",["Use your actual CTPS unit outline here; detailed unit content was not in the uploaded PDF."]],
+["Environmental Studies",["Ecology, natural resources, air pollution, ecological footprint and human health","Water sources, groundwater, desalination, pollution and integrated management","Sustainability, climate change, zero waste, ISO 14000 and life-cycle assessment","Sustainable habitat, green buildings, renewable energy and carbon footprint"]]
+];
+const labs=[
+["Fluid Mechanics Lab",["Redwood viscometer: dynamic/kinematic viscosity","Bernoulli theorem demonstration and verification","Venturimeter/orifice meter: discharge and velocity coefficients","Major/minor losses in pipe lines","Steam turbine performance","Pelton wheel performance curves","Centrifugal pump performance curves","Positive displacement pump performance curves","Compulsory pumping/water-treatment/sewage-treatment plant visit and report"]],
+["Mechanisms and Machines Lab",["Build a mechanism model from waste material","Speed/torque analysis of epicyclic gear train","Study and verify cam jump","Study and demonstrate gearbox types","Velocity and acceleration problems using relative velocity/acceleration","Slider-crank mechanism programming / analytical method","Hooke's joint mechanism programming / analytical method","Generate cam profile using modelling software"]],
+["Data Science and AI Lab",["Data acquisition and preprocessing","Statistical feature extraction","Dimensionality reduction using PCA","Feature selection using suitable techniques","Train/test splitting and model selection","Classification model and performance evaluation","Regression model and performance evaluation","CNN-based image classification","Reinforcement learning implementation in robot path planning"]]
+];
+function get(k){return JSON.parse(localStorage.getItem(k)||"[]")}function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function taskList(items,key){let done=get(key);return `<div class="list">${items.map((t,i)=>`<label class="task ${done.includes(i)?'done':''}"><input type="checkbox" ${done.includes(i)?'checked':''} data-key="${key}" data-i="${i}"><span class="tasktext">${t}</span></label>`).join("")}</div>`}
+function subjectProgress(items,key){let done=get(key).length,total=items.length,pct=Math.round(done/Math.max(total,1)*100);return `<div class="subject-progress"><div class="subject-progress-head"><span class="muted small">Subject progress</span><b class="subject-pct">${pct}%</b><span class="muted small subject-count">${done}/${total} topics</span></div><div class="progress"><i style="width:${pct}%"></i></div></div>`}
+function updateSubjectProgress(){let homeRows=document.getElementById('homeSubjectRows');if(homeRows)homeRows.innerHTML=subjects.map((s,i)=>{let done=get('sub'+i).length,total=s[1].length,pct=Math.round(done/Math.max(total,1)*100);return `<div class="home-subject-row"><div class="home-subject-top"><b>${s[0]}</b><span>${pct}%</span></div><div class="progress"><i style="width:${pct}%"></i></div><small>${done} of ${total} topics completed</small></div>`}).join('');subjects.forEach((s,i)=>{let card=document.querySelector(`[data-subject="${i}"]`);if(!card)return;let done=get('sub'+i).length,total=s[1].length,pct=Math.round(done/Math.max(total,1)*100);card.querySelector('.subject-pct').textContent=pct+'%';card.querySelector('.subject-count').textContent=`${done}/${total} topics`;card.querySelector('.progress i').style.width=pct+'%'})}
+function plannedHours(d){return parseFloat(String(d[3]).replace(/[^0-9.]/g,''))||0}
+function loggedHours(){return JSON.parse(localStorage.getItem('dayHours')||'{}')}
+function updateTimeProgress(){let entries=loggedHours(),actual=Object.values(entries).reduce((a,v)=>a+(Number(v)||0),0),target=plan.reduce((a,d)=>a+plannedHours(d),0),pct=Math.min(100,Math.round(actual/Math.max(target,1)*100));let el=document.getElementById('timeCount');if(el)el.textContent=`${actual.toFixed(1)} / ${target.toFixed(1)} hours`;let bar=document.getElementById('timeBar');if(bar)bar.style.width=pct+'%';document.querySelectorAll('[data-day-hours]').forEach(input=>{let idx=+input.dataset.dayHours,goal=plannedHours(plan[idx]),done=Number(entries[idx])||0,fill=document.querySelector(`[data-time-fill="${idx}"]`),label=document.querySelector(`[data-time-label="${idx}"]`);if(fill)fill.style.width=Math.min(100,done/Math.max(goal,1)*100)+'%';if(label)label.textContent=`${done.toFixed(1)} / ${goal.toFixed(1)} h logged`})}
+function render(){let days=plan.length,done=get('daily').length,pct=Math.round(done/Math.max(days,1)*100);document.getElementById('percent').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';document.getElementById('count').textContent=`${done} of ${days} study days completed`;updateTimeProgress();updateSubjectProgress()}
+document.addEventListener('click',e=>{let jump=e.target.closest('[data-jump]');if(jump){let tab=jump.dataset.jump;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('section[id]').forEach(sec=>sec.classList.toggle('active',sec.id===tab));window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-day-hours]')){let values=loggedHours(),idx=e.target.dataset.dayHours;values[idx]=Math.max(0,Number(e.target.value)||0);localStorage.setItem('dayHours',JSON.stringify(values));updateTimeProgress()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-key]')){let k=e.target.dataset.key,i=+e.target.dataset.i,a=get(k);if(e.target.checked&&!a.includes(i))a.push(i);else a=a.filter(x=>x!==i);save(k,a);e.target.closest('.task')?.classList.toggle('done',e.target.checked);render()}});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab))});
+let weekButtons=document.getElementById('weekFilters');let current=0;for(let w=0;w<9;w++){let b=document.createElement('button');b.textContent=w===8?'Final days':`Week ${w+1}`;b.className=w===0?'active':'';b.onclick=()=>{current=w;weekButtons.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));showDays()};weekButtons.appendChild(b)}
+function showDays(){let start=current*7,end=current===8?plan.length:Math.min(start+7,plan.length);document.getElementById('days').innerHTML=plan.slice(start,end).map((d,i)=>`<div class="day"><div class="date">${d[0]}</div><div><b>${d[1]}</b><div class="muted small">${d[2]}</div><label class="task"><input type="checkbox" data-key="daily" data-i="${start+i}" ${get('daily').includes(start+i)?'checked':''}><span class="tasktext">Mark day complete</span></label></div><div class="day-time"><b>${d[3]} planned</b><label class="small muted">Hours studied <input class="hours-input" type="number" min="0" max="16" step="0.5" inputmode="decimal" placeholder="0" data-day-hours="${start+i}" value="${loggedHours()[start+i]??''}"></label><div class="progress"><i data-time-fill="${start+i}" style="width:0%"></i></div><small class="muted" data-time-label="${start+i}">0 / ${plannedHours(d).toFixed(1)} h logged</small></div></div>`).join('')}
+showDays();
+document.getElementById('subjectList').innerHTML=subjects.map((s,i)=>`<div class="card span6 subject" data-subject="${i}"><h3>${s[0]}</h3><p class="muted small">${s[1].length} syllabus checkpoints</p>${subjectProgress(s[1],'sub'+i)}${taskList(s[1],'sub'+i)}</div>`).join('');
+document.getElementById('labList').innerHTML=labs.map((s,i)=>`<div class="card span6"><h3>${s[0]}</h3>${taskList(s[1],'lab'+i)}</div>`).join('');
+render();
+</script></body></html>
